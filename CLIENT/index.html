@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <span class="logo">📚 LibraryMS</span>
+      <nav>
+        <button class="nav-btn active" data-view="books">Books</button>
+        <button class="nav-btn" data-view="members">Members</button>
+        <button class="nav-btn" data-view="loans">Loans</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ── BOOKS VIEW ── -->
+    <section id="view-books" class="view active">
+      <div class="toolbar">
+        <h1>Books Catalogue</h1>
+        <div class="toolbar-actions">
+          <input id="book-search" type="text" placeholder="Search title or author…" />
+          <select id="book-genre-filter">
+            <option value="">All Genres</option>
+          </select>
+          <label class="checkbox-label">
+            <input type="checkbox" id="book-available-filter" /> Available only
+          </label>
+          <button class="btn btn-primary" id="btn-add-book">+ Add Book</button>
+        </div>
+      </div>
+      <div id="books-grid" class="card-grid"></div>
+    </section>
+
+    <!-- ── MEMBERS VIEW ── -->
+    <section id="view-members" class="view">
+      <div class="toolbar">
+        <h1>Members</h1>
+        <div class="toolbar-actions">
+          <input id="member-search" type="text" placeholder="Search name or email…" />
+          <button class="btn btn-primary" id="btn-add-member">+ Add Member</button>
+        </div>
+      </div>
+      <div id="members-table-wrap">
+        <table id="members-table">
+          <thead>
+            <tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th><th>Actions</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ── LOANS VIEW ── -->
+    <section id="view-loans" class="view">
+      <div class="toolbar">
+        <h1>Loans</h1>
+        <div class="toolbar-actions">
+          <select id="loan-status-filter">
+            <option value="">All</option>
+            <option value="active">Active</option>
+            <option value="returned">Returned</option>
+          </select>
+          <button class="btn btn-primary" id="btn-issue-loan">+ Issue Loan</button>
+        </div>
+      </div>
+      <div id="loans-table-wrap">
+        <table id="loans-table">
+          <thead>
+            <tr><th>ID</th><th>Book</th><th>Member</th><th>Loaned</th><th>Due</th><th>Status</th><th>Actions</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- ── MODAL ── -->
+  <div id="modal-overlay" class="hidden">
+    <div id="modal">
+      <button id="modal-close" aria-label="Close">&times;</button>
+      <h2 id="modal-title"></h2>
+      <form id="modal-form" novalidate></form>
+      <div id="modal-error" class="error-msg hidden"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="modal-cancel">Cancel</button>
+        <button class="btn btn-primary" id="modal-submit">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TOAST ── -->
+  <div id="toast" class="hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

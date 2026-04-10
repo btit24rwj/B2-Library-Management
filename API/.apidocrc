@@ -1,0 +1,7 @@
+{
+  "name": "Library Management API",
+  "version": "1.0.0",
+  "description": "REST API for managing a library catalogue – books, members, and loans.",
+  "title": "Library API Docs",
+  "url": "http://localhost:8000"
+}

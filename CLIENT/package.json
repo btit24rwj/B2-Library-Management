@@ -1,0 +1,16 @@
+{
+  "name": "library-management-client",
+  "version": "1.0.0",
+  "description": "Client application for the Library Management System",
+  "scripts": {
+    "start": "npx serve . -p 3000",
+    "test": "npx testcafe chrome tests/books.test.js --reporter spec"
+  },
+  "keywords": ["library", "client"],
+  "author": "Riwaj",
+  "license": "ISC",
+  "devDependencies": {
+    "serve": "^14.2.3",
+    "testcafe": "^3.6.2"
+  }
+}
